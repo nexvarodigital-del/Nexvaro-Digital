@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-signature: "Playfair Display", Georgia, serif;
+  --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-dark-950: #080b12;
+  --color-dark-900: #0d1424;
+  --color-dark-850: #111a2e;
+  --color-dark-800: #16223b;
+  --color-accent-blue: #087bff;
+  --color-accent-blue-hover: #1e8bff;
+  --color-accent-cyan: #00d9ff;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #aab4c5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #080b12;
+    color: #ffffff;
+    scroll-padding-top: 84px;
+    overflow-x: hidden;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #080b12;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-signature {
+    font-family: var(--font-signature);
+  }
+
+  select option,
+  select optgroup {
+    background-color: #0d1424;
+    color: #ffffff;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid patterns on dark canvas */
+.dark-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(8, 123, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 217, 255, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.dark-section-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Dark glassmorphism surface */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(13, 20, 36, 0.82) 0%,
+    rgba(10, 16, 29, 0.72) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(8, 123, 255, 0.18);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 217, 255, 0.42);
+  box-shadow:
+    0 14px 36px -14px rgba(0, 0, 0, 0.65),
+    0 0 28px -8px rgba(8, 123, 255, 0.22);
+}
+
+/* Animated gradient border frame */
+.gradient-border-frame {
+  position: relative;
+  border-radius: 0.875rem;
+  padding: 1px;
+  background: linear-gradient(
+    125deg,
+    rgba(8, 123, 255, 0.65),
+    rgba(0, 217, 255, 0.45),
+    rgba(13, 20, 36, 0.4),
+    rgba(8, 123, 255, 0.55)
+  );
+  background-size: 300% 300%;
+  animation: border-flow 9s ease infinite;
+}
+
+/* Electric blue glowing button */
+.btn-glow {
+  background: linear-gradient(135deg, #087bff 0%, #0066e6 60%, #00a8e8 100%);
+  box-shadow:
+    0 6px 24px -6px rgba(8, 123, 255, 0.55),
+    0 0 0 1px rgba(0, 217, 255, 0.25) inset;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.btn-glow:hover {
+  transform: translateY(-1px) scale(1.012);
+  box-shadow:
+    0 10px 32px -6px rgba(0, 217, 255, 0.45),
+    0 0 22px -2px rgba(8, 123, 255, 0.55),
+    0 0 0 1px rgba(0, 217, 255, 0.45) inset;
+  filter: brightness(1.06);
+}
+
+.btn-glow:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-dark-glass {
+  background: rgba(13, 20, 36, 0.78);
+  border: 1px solid rgba(0, 217, 255, 0.28);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.btn-dark-glass:hover {
+  transform: translateY(-1px) scale(1.01);
+  background: rgba(8, 123, 255, 0.14);
+  border-color: rgba(0, 217, 255, 0.6);
+  box-shadow: 0 0 22px -6px rgba(0, 217, 255, 0.35);
+}
+
+.btn-dark-glass:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Soft radial glow backing so the glossy blue/cyan logo pops crisply on dark surfaces */
+.logo-halo {
+  filter: drop-shadow(0 0 16px rgba(0, 217, 255, 0.28)) drop-shadow(0 0 6px rgba(8, 123, 255, 0.24));
+}
+
+.logo-halo-strong {
+  filter: drop-shadow(0 0 26px rgba(0, 217, 255, 0.36)) drop-shadow(0 0 10px rgba(8, 123, 255, 0.35));
+}
+
+/* Smooth ambient & motion keyframes (compositor properties only) */
+@keyframes border-flow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orb-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(-38px, 26px, 0) scale(1.08);
+    opacity: 0.65;
+  }
+}
+
+@keyframes orb-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(42px, -24px, 0) scale(1.1);
+    opacity: 0.52;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-orb-a {
+  animation: orb-drift-a 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-orb-b {
+  animation: orb-drift-b 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-slow {
+  animation: float-slow 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-reveal {
+  animation: hero-reveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 80ms;
+}
+.hero-delay-2 {
+  animation-delay: 160ms;
+}
+.hero-delay-3 {
+  animation-delay: 240ms;
+}
+.hero-delay-4 {
+  animation-delay: 320ms;
+}
+
+/* Scroll reveal helper (starts visible on reduced motion or no-JS) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 580ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1b2a47;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #087bff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-float-slow,
+  .animate-hero-reveal,
+  .animate-fade-in-up,
+  .gradient-border-frame {
+    animation: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn-glow:hover,
+  .btn-dark-glass:hover {
+    transform: none;
+  }
+}
